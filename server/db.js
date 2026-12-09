@@ -15,11 +15,11 @@ export async function openDatabase() {
     locateFile: (file) => path.join(process.cwd(), 'node_modules', 'sql.js', 'dist', file),
   });
   fs.mkdirSync(DATA_DIR, { recursive: true });
-  if (fs.existsSync(DB_FILE)) {
-    db = new SQL.Database(fs.readFileSync(DB_FILE));
-  } else {
-    db = new SQL.Database();
-  }
+  const existed = fs.existsSync(DB_FILE);
+  db = existed ? new SQL.Database(fs.readFileSync(DB_FILE)) : new SQL.Database();
+  // Le schéma est idempotent (CREATE TABLE IF NOT EXISTS) : il répare aussi une base partielle.
+  db.run(schema);
+  if (!existed) persist();
   return db;
 }
 
