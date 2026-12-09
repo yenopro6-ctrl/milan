@@ -159,7 +159,7 @@ try {
   );
 
   const complete = await call(`/api/lessons/${firstLessonId}/complete`, { method: 'POST' });
-  check('leçon marquée terminée', complete.status === 200 && complete.json?.progress?.completed === true);
+  check('leçon marquée terminée', complete.status === 200 && complete.json?.completed === true);
 
   const dashboard = await call('/api/dashboard');
   check('tableau de bord accessible', dashboard.status === 200);
